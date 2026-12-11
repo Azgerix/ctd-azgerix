@@ -1,5 +1,5 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 Florent « fls » Sautour et Sébastien « sebthar » Tharaud
+﻿# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Florent Â« fls Â» Sautour et SÃ©bastien Â« sebthar Â» Tharaud
 #
 #   ____ _____ ____
 #  / ___|_   _|  _ \
@@ -8,42 +8,42 @@
 #  \____| |_| |____/    Cyber Tower Defense
 #
 # Des paquets malveillants arrivent d'Internet et veulent atteindre ton serveur.
-# Pose des défenses le long du câble pour les bloquer.
+# Pose des dÃ©fenses le long du cÃ¢ble pour les bloquer.
 #
-# C'est TOI qui écris les règles du jeu : tout se passe dans ce fichier.
+# C'est TOI qui Ã©cris les rÃ¨gles du jeu : tout se passe dans ce fichier.
 # Pour jouer : lance ce fichier (F5 dans Thonny).
-#   1 à 6 (ou clic sur un bouton en bas) : choisir une défense, puis clic sur une case pour la poser
+#   1 Ã  6 (ou clic sur un bouton en bas) : choisir une dÃ©fense, puis clic sur une case pour la poser
 #   clic droit : annuler le choix
-#   clic sur une défense posée : l'améliorer (A ou B) ou la vendre (V)
-#   Espace : lancer la première vague (les suivantes s'enchaînent seules)
-#   F : accélérer     R : rejouer     Échap : quitter
-#   F11 : plein écran ou fenêtre
+#   clic sur une dÃ©fense posÃ©e : l'amÃ©liorer (A ou B) ou la vendre (V)
+#   Espace : lancer la premiÃ¨re vague (les suivantes s'enchaÃ®nent seules)
+#   F : accÃ©lÃ©rer     R : rejouer     Ã‰chap : quitter
+#   F11 : plein Ã©cran ou fenÃªtre
 
-from engine import envoyer, pause, afficher, creer_paquet, creer_defense, creer_amelioration, lancer   # ne touche pas à cette ligne
+from engine import envoyer, pause, afficher, creer_paquet, creer_defense, creer_amelioration, lancer   # ne touche pas Ã  cette ligne
 
 
 # =============================================================================
-#  ZONE 1 : LES RÉGLAGES (des variables)
+#  ZONE 1 : LES RÃ‰GLAGES (des variables)
 # =============================================================================
 
 # --- La partie ---
-plein_ecran = True          # True : le jeu s'ouvre en plein écran ; False : dans une fenêtre
-credits_depart = 200        # crédits pour acheter tes premières défenses
-vie_serveur = 30            # si elle tombe à 0, le serveur est compromis
-nombre_vagues = 20          # vagues à tenir pour gagner (0 = mode survie : vagues sans fin, record à battre)
+plein_ecran = True          # True : le jeu s'ouvre en plein Ã©cran ; False : dans une fenÃªtre
+credits_depart = 200        # crÃ©dits pour acheter tes premiÃ¨res dÃ©fenses
+vie_serveur = 30            # si elle tombe Ã  0, le serveur est compromis
+nombre_vagues = 20          # vagues Ã  tenir pour gagner (0 = mode survie : vagues sans fin, record Ã  battre)
 difficulte = "normal"       # "facile", "normal", "difficile" ou "tres difficile" (un record pour chaque niveau)
-survie_renfort = 15         # mode survie : % de vie gagné par les paquets à chaque vague
+survie_renfort = 15         # mode survie : % de vie gagnÃ© par les paquets Ã  chaque vague
 delai_entre_paquets = 0.8   # secondes entre deux paquets d'une vague
 
 # --- Les paquets malveillants ---
 # vie : points de vie     vitesse : pixels par seconde
-# attaque : vie retirée au serveur s'il passe     recompense : crédits s'il est bloqué
+# attaque : vie retirÃ©e au serveur s'il passe     recompense : crÃ©dits s'il est bloquÃ©
 # couleurs possibles : "rouge" "orange" "jaune" "vert" "cyan" "bleu" "violet" "rose" "blanc" "gris"
 
-spam_vie = 20
-spam_vitesse = 100
+spam_vie = 30
+spam_vitesse = 130
 spam_attaque = 1
-spam_recompense = 3
+spam_recompense = 4
 spam_couleur = "jaune"
 
 ver_vie = 45
@@ -64,10 +64,10 @@ rancongiciel_attaque = 10
 rancongiciel_recompense = 60
 rancongiciel_couleur = "violet"
 
-# --- Les défenses ---
-# prix : en crédits     degats : par tir     portee : en pixels (une case = 64)
-# cadence : tirs par seconde     ralentissement : 0.5 = le paquet touché va 2 fois moins vite
-# firewall : filtre les paquets     antivirus : analyse et détruit
+# --- Les dÃ©fenses ---
+# prix : en crÃ©dits     degats : par tir     portee : en pixels (une case = 64)
+# cadence : tirs par seconde     ralentissement : 0.5 = le paquet touchÃ© va 2 fois moins vite
+# firewall : filtre les paquets     antivirus : analyse et dÃ©truit
 # honeypot : un leurre qui attire les paquets et les retient (il les ralentit)
 
 firewall_prix = 55
@@ -91,19 +91,19 @@ honeypot_couleur = "bleu"
 
 
 # =============================================================================
-#  ZONE 2 : LES ÉVÉNEMENTS (des conditions : if, elif, else)
+#  ZONE 2 : LES Ã‰VÃ‰NEMENTS (des conditions : if, elif, else)
 # =============================================================================
 # Le jeu appelle ces blocs tout seul quand il se passe quelque chose.
-# Tu modifies ce qu'il y a DANS chaque bloc. Garde la ligne return à la fin.
-# afficher("texte") : écrit un message en haut de l'écran ; afficher("texte", "danger") : en rouge,
+# Tu modifies ce qu'il y a DANS chaque bloc. Garde la ligne return Ã  la fin.
+# afficher("texte") : Ã©crit un message en haut de l'Ã©cran ; afficher("texte", "danger") : en rouge,
 #                     afficher("texte", "info") : en bleu
 # envoyer("ver")    : dans quand_paquet_touche et quand_paquet_bloque, le paquet
-#                     apparaît là où se trouvait le paquet touché ou bloqué
+#                     apparaÃ®t lÃ  oÃ¹ se trouvait le paquet touchÃ© ou bloquÃ©
 
-# Une défense touche un paquet.
-#   defense : "firewall", "antivirus", "honeypot", ou l'identifiant d'une défense que tu as créée
-#   paquet  : "spam", "ver", "virus", "rancongiciel", ou l'identifiant d'un paquet que tu as créé
-#   degats  : les dégâts prévus dans les réglages
+# Une dÃ©fense touche un paquet.
+#   defense : "firewall", "antivirus", "honeypot", ou l'identifiant d'une dÃ©fense que tu as crÃ©Ã©e
+#   paquet  : "spam", "ver", "virus", "rancongiciel", ou l'identifiant d'un paquet que tu as crÃ©Ã©
+#   degats  : les dÃ©gÃ¢ts prÃ©vus dans les rÃ©glages
 def quand_paquet_touche(defense, paquet, degats):
     if defense == "antivirus" and paquet == "virus":
         degats = degats * 2
@@ -112,23 +112,23 @@ def quand_paquet_touche(defense, paquet, degats):
     return degats
 
 
-# Un paquet est bloqué (sa vie tombe à 0).
-#   recompense : les crédits prévus dans les réglages
+# Un paquet est bloquÃ© (sa vie tombe Ã  0).
+#   recompense : les crÃ©dits prÃ©vus dans les rÃ©glages
 def quand_paquet_bloque(paquet, recompense):
     return recompense
 
 
 # Une vague commence.
-#   numero : le numéro de la vague
-#   on renvoie les crédits donnés au début de la vague (0 = rien)
+#   numero : le numÃ©ro de la vague
+#   on renvoie les crÃ©dits donnÃ©s au dÃ©but de la vague (0 = rien)
 def quand_vague_commence(numero):
     credits = 0
     return credits
 
 
-# Une vague est terminée.
-#   numero : le numéro de la vague     vie : la vie qui reste au serveur
-#   on renvoie les crédits de bonus (0 = pas de bonus)
+# Une vague est terminÃ©e.
+#   numero : le numÃ©ro de la vague     vie : la vie qui reste au serveur
+#   on renvoie les crÃ©dits de bonus (0 = pas de bonus)
 def quand_vague_finie(numero, vie):
     bonus = 0
     return bonus
@@ -138,8 +138,8 @@ def quand_vague_finie(numero, vie):
 #  ZONE 3 : LES VAGUES (des boucles : for, while)
 # =============================================================================
 # envoyer("spam") : envoie un paquet     pause(2) : attend 2 secondes
-# afficher("Attention !") : affiche un message à ce moment de la vague
-#   numero : le numéro de la vague (1, 2, 3...)
+# afficher("Attention !") : affiche un message Ã  ce moment de la vague
+#   numero : le numÃ©ro de la vague (1, 2, 3...)
 
 def vague(numero):
     for i in range(4 + numero):
@@ -154,38 +154,39 @@ def vague(numero):
             envoyer("virus")
     if numero == nombre_vagues:
         pause(3)
-        afficher("Alerte : rançongiciel détecté !")
+        afficher("Alerte : ranÃ§ongiciel dÃ©tectÃ© !")
         envoyer("rancongiciel")
 
 
 # =============================================================================
-#  ZONE 4 : TES CRÉATIONS (des appels de fonction)
+#  ZONE 4 : TES CRÃ‰ATIONS (des appels de fonction)
 # =============================================================================
-# Crée autant de paquets (6 au plus) et de défenses (3 au plus) que tu veux.
+# CrÃ©e autant de paquets (6 au plus) et de dÃ©fenses (3 au plus) que tu veux.
 #
 # Un paquet malveillant : envoie-le ensuite dans vague() avec envoyer("identifiant")
 #   creer_paquet("identifiant", nom="...", vie=..., vitesse=..., attaque=..., recompense=...,
 #                couleur="...", forme="...")
 #   formes : "enveloppe" "ver" "virus" "cadenas" "bombe"
 #
-# Une défense : elle apparaît en bas de l'écran, sur la touche suivante (4, 5, 6)
+# Une dÃ©fense : elle apparaÃ®t en bas de l'Ã©cran, sur la touche suivante (4, 5, 6)
 #   creer_defense("identifiant", nom="...", prix=..., degats=..., portee=..., cadence=...,
 #                 ralentissement=..., couleur="...", forme="...")
 #   formes : "bouclier" "viseur" "pot" "sablier" "antenne" "tourelle"
 #   ralentissement est facultatif (0 = ne ralentit pas)
 #
-# Les améliorations de ta défense : deux voies, "A" et "B" ; le joueur en choisit une, sur 2 niveaux
-#   creer_amelioration("identifiant de ta défense", "A", nom="...", prix=..., degats=...)
-#   les nombres sont des BONUS, ajoutés aux réglages de ta défense à chaque niveau :
-#   degats, portee, cadence, ralentissement, cibles (nombre de paquets touchés à chaque tir)
-#   le niveau 2 coûte deux fois le prix et ajoute encore le même bonus
-#   écris-les après creer_defense ; les défenses de départ ont déjà les leurs
+# Les amÃ©liorations de ta dÃ©fense : deux voies, "A" et "B" ; le joueur en choisit une, sur 2 niveaux
+#   creer_amelioration("identifiant de ta dÃ©fense", "A", nom="...", prix=..., degats=...)
+#   les nombres sont des BONUS, ajoutÃ©s aux rÃ©glages de ta dÃ©fense Ã  chaque niveau :
+#   degats, portee, cadence, ralentissement, cibles (nombre de paquets touchÃ©s Ã  chaque tir)
+#   le niveau 2 coÃ»te deux fois le prix et ajoute encore le mÃªme bonus
+#   Ã©cris-les aprÃ¨s creer_defense ; les dÃ©fenses de dÃ©part ont dÃ©jÃ  les leurs
 #
-# L'identifiant s'écrit en minuscules, sans espace ni accent : c'est le nom que le jeu utilise
-# dans envoyer() et dans les événements. Le nom, lui, est celui affiché à l'écran.
+# L'identifiant s'Ã©crit en minuscules, sans espace ni accent : c'est le nom que le jeu utilise
+# dans envoyer() et dans les Ã©vÃ©nements. Le nom, lui, est celui affichÃ© Ã  l'Ã©cran.
 #
-# Exemple : enlève le # au début de la ligne pour l'essayer.
+# Exemple : enlÃ¨ve le # au dÃ©but de la ligne pour l'essayer.
 # creer_paquet("cheval", nom="Cheval de Troie", vie=80, vitesse=90, attaque=4, recompense=12, couleur="rose", forme="bombe")
 
 
-lancer(globals())   # ne touche pas à cette ligne : elle lance le jeu
+lancer(globals())   # ne touche pas Ã  cette ligne : elle lance le jeu
+
