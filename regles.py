@@ -190,3 +190,4 @@ def vague(numero):
 
 lancer(globals())   # ne touche pas Ã  cette ligne : elle lance le jeu
 
+`ncreer_defense("parefeu_ng", nom="Pare-feu NG", prix=70, degats=10, portee=150, cadence=2, couleur="cyan", forme="bouclier")
